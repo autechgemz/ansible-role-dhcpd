@@ -1,0 +1,13 @@
+---
+
+- name: Install tasks
+  tags:
+    - dhcpd_install
+    - dhcpd
+  become: true
+  block:
+    - name: Install packages
+      when: ansible_facts.os_family == 'RedHat'
+      ansible.builtin.yum:
+        name: "{{ dhcpd_package_name }}"
+        state: "{{ dhcpd_package_ensure }}"

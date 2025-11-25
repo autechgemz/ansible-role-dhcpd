@@ -1,0 +1,6 @@
+# {{ ansible_managed }}
+{% if dhcpd_config_options is defined and dhcpd_config_options | length > 0 %}
+{{ dhcpd_config_options | join(";\n") }};
+{% else %}
+subnet {{ ansible_facts.default_ipv4.network }} netmask {{ ansible_facts.default_ipv4.netmask }} { }
+{% endif %}

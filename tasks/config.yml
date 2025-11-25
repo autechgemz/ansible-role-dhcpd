@@ -1,0 +1,51 @@
+---
+
+- name: Config tasks
+  become: true
+  tags:
+    - dhcpd_config
+    - dhcpd
+  block:
+
+    - name: Manage service group
+      ansible.builtin.group:
+        name: "{{ dhcpd_service_group }}"
+        state: present
+        system: true
+
+    - name: Manage service user
+      ansible.builtin.user:
+        name: "{{ dhcpd_service_user }}"
+        group: "{{ dhcpd_service_group }}"
+        system: true
+        create_home: false
+        shell: /sbin/nologin
+        state: present
+
+    - name: Generate sysconfig file
+      ansible.builtin.template:
+        src: dhcpd.sysconfig.j2
+        dest: "{{ dhcpd_sysconfig_file }}"
+        owner: root
+        group: root
+        mode: "0644"
+      notify:
+        - Restart service
+
+    - name: Generate dhcpd.conf
+      ansible.builtin.template:
+        src: dhcpd.conf.j2
+        dest: "{{ dhcpd_config_file }}"
+        owner: root
+        group: root
+        mode: "0644"
+      notify:
+        - Restart service
+
+    - name: Manage data directory
+      ansible.builtin.file:
+        path: "{{ dhcpd_datadir }}"
+        owner: "{{ dhcpd_service_user }}"
+        group: "{{ dhcpd_service_group }}"
+        mode: "0755"
+        state: directory

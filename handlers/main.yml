@@ -1,0 +1,15 @@
+---
+
+- name: Reload systemd daemon
+  when: not ansible_check_mode
+  become: true
+  ansible.builtin.systemd:
+    daemon_reload: true
+
+- name: Restart service
+  when: not ansible_check_mode
+  become: true
+  ansible.builtin.systemd:
+    name: "{{ item.name }}"
+    state: restarted
+  loop: "{{ dhcpd_service_config }}"

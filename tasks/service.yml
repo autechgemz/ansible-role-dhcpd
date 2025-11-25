@@ -1,0 +1,16 @@
+---
+
+- name: Manage service tasks
+  tags:
+    - dhcpd_service
+    - dhcpd
+  become: true
+  block:
+    - name: Manage systemd services
+      when: not ansible_check_mode
+      ansible.builtin.systemd:
+        name: "{{ item.name }}"
+        state: "{{ item.state }}"
+        enabled: "{{ item.enabled }}"
+        daemon_reload: false
+      loop: "{{ dhcpd_service_config }}"

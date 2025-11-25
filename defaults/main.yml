@@ -1,0 +1,14 @@
+---
+
+dhcpd_debug: false
+
+dhcpd_package_ensure: 'present'
+
+dhcpd_service_config:
+  - name: 'dhcpd.service'
+    state: 'started'
+    enabled: true
+
+dhcpd_config_options: {}
+
+dhcpd_sysconfig_options: {}

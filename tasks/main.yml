@@ -1,0 +1,25 @@
+---
+
+- name: DHCPD Server tasks
+  tags:
+    - dhcpd_install
+    - dhcpd_config
+    - dhcpd_service
+    - dhcpd
+  block:
+    - name: Include os_family and disributions dependency variables
+      ansible.builtin.include_vars: "{{ item }}"
+      loop:
+        - "{{ ansible_facts.os_family }}/{{ ansible_facts.distribution }}-{{ ansible_facts.distribution_major_version }}.yml"
+        - "{{ ansible_facts.os_family }}.yml"
+    - name: Installation tasks
+      ansible.builtin.import_tasks: install.yml
+    - name: Config tasks
+      ansible.builtin.import_tasks: config.yml
+    - name: Service tasks
+      ansible.builtin.import_tasks: service.yml
+  rescue:
+    - name: Print Error
+      ansible.builtin.debug:
+        msg: "Unsupport platform or error occurred due to some reason."
+      failed_when: true

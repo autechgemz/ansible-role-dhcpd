@@ -1,0 +1,16 @@
+---
+
+dhcpd_package_name:
+  - dhcp-server
+
+dhcpd_service_user: dhcpd
+
+dhcpd_service_group: dhcpd
+
+dhcpd_sysconfig_file: /etc/sysconfig/dhcpd
+
+dhcpd_datadir: /var/lib/dhcpd
+
+dhcpd_config_file: '/etc/dhcp/dhcpd.conf'
+
+dhcpd_sysconfig_default: {}
